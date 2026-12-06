@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · 论文逻辑图</title>
+<style>
+  :root { color-scheme: light; --paper: #f3efe8; --surface: #fffdf9; --ink: #261d19; --muted: #67584f; --accent: #763923; --line: #dfd1c4; --mark: #f8ece3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, "Microsoft YaHei", sans-serif; line-height: 1.55; }
+  button, a { font: inherit; }
+  button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .3rem; cursor: pointer; padding: .44rem .7rem; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .shell { max-width: 70rem; margin: auto; padding: 1.4rem clamp(.8rem, 3vw, 2.4rem) 2.8rem; }
+  header { border-bottom: 1px solid var(--line); padding: .6rem 0 1.15rem; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1 { font: 650 clamp(1.55rem, 4vw, 2.6rem)/1.25 "Noto Serif SC", "Songti SC", "SimSun", serif; margin: .3rem 0; }
+  h2 { font-size: 1.18rem; margin: 0 0 .75rem; }
+  h3 { font-size: 1rem; line-height: 1.45; }
+  h4 { font-size: .98rem; margin-top: .35rem; }
+  .original-title, .source, .links, .status { font-size: .85rem; color: var(--muted); }
+  .controls, nav, .actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .7rem; }
+  .controls { justify-content: space-between; border-bottom: 1px solid var(--line); padding: .65rem 0; }
+  nav button[aria-current="true"] { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+  .panel { padding-top: 1rem; }
+  .chain { display: grid; }
+  .step, .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; padding: .66rem 1rem; overflow-wrap: anywhere; }
+  .step { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.7fr); column-gap: 1rem; align-items: baseline; }
+  .links { grid-column: 2; margin-top: .3rem; }
+  .expand { margin-left: auto; }
+  .transition { display: flex; align-items: center; color: var(--accent); gap: .65rem; font-size: .84rem; margin-left: .95rem; min-height: 1.65rem; }
+  .transition > span { font-size: 1rem; font-weight: 700; }
+  .detail-card { margin-bottom: .72rem; padding: .9rem 1.15rem; }
+  .panel > .transition { margin-bottom: .56rem; }
+  .detail-card > * + * { margin-top: .46rem; }
+  .claim { font-weight: 560; }
+  .evidence { background: var(--mark); border-left: .18rem solid var(--accent); padding: .48rem .7rem; }
+  .evidence summary { cursor: pointer; font-size: .88rem; font-weight: 600; }
+  .evidence p { margin-top: .35rem; }
+  .limitation { color: var(--muted); font-size: .9rem; }
+  .notice { background: var(--mark); padding: .6rem .9rem; margin-top: .75rem; }
+  .notice ul { margin: .3rem 0; }
+  [data-edit] { white-space: pre-wrap; }
+  [contenteditable] { outline: 1px dashed var(--accent); outline-offset: 2px; }
+  @media (max-width: 40rem) {
+    .step { grid-template-columns: 1fr; gap: .28rem; }
+    .links { grid-column: 1; }
+    .controls { align-items: flex-start; }
+  }
+  @media print { body { background: white; } .controls, .source, .expand { display: none; } .step, .detail-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>@@MASTHEAD@@</header>
+  <div class="controls">
+    <nav aria-label="逻辑图视图">@@NAV@@</nav>
+    <div class="actions">
+      <button id="edit" type="button" aria-pressed="false">编辑文字</button>
+      <button id="save" type="button">保存 HTML 副本</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+  </div>
+  @@NOTICE@@
+  <main>@@PANELS@@</main>
+</div>
+<script>
+  const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  const fields = Array.from(document.querySelectorAll("[data-edit]"));
+  const edit = document.getElementById("edit");
+  const status = document.getElementById("status");
+
+  function show(id) {
+    for (const tab of tabs) tab.setAttribute("aria-current", String(tab.dataset.tab === id));
+    for (const panel of panels) panel.hidden = panel.id !== id;
+  }
+
+  function followHash() {
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    const panel = target.closest(".panel");
+    if (!panel) return;
+    show(panel.id);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      window.history.replaceState(null, "", "#" + tab.dataset.tab);
+      show(tab.dataset.tab);
+    });
+  }
+
+  document.querySelector("main").addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && event.target.closest("[contenteditable]")) {
+      event.preventDefault();
+      return;
+    }
+    if (link && window.location.hash === link.getAttribute("href")) followHash();
+  });
+  window.addEventListener("hashchange", followHash);
+
+  function setEditing(active) {
+    for (const field of fields) {
+      if (active) field.setAttribute("contenteditable", "plaintext-only");
+      else field.removeAttribute("contenteditable");
+    }
+    edit.setAttribute("aria-pressed", String(active));
+    edit.textContent = active ? "结束编辑" : "编辑文字";
+  }
+
+  edit.addEventListener("click", () => {
+    const active = edit.getAttribute("aria-pressed") === "false";
+    setEditing(active);
+    status.textContent = active ? "点击正文编辑，保存后写入副本。" : "";
+  });
+
+  for (const field of fields) {
+    field.addEventListener("input", () => {
+      for (const other of fields) {
+        if (other !== field && other.dataset.edit === field.dataset.edit) other.textContent = field.innerText;
+      }
+      if (field.dataset.edit === "paper-title") document.title = field.innerText + " · 论文逻辑图";
+    });
+  }
+
+  document.getElementById("save").addEventListener("click", () => {
+    const copy = document.documentElement.cloneNode(true);
+    for (const [index, field] of Array.from(copy.querySelectorAll("[data-edit]")).entries()) {
+      field.textContent = fields[index].innerText;
+      field.removeAttribute("contenteditable");
+    }
+    for (const panel of copy.querySelectorAll(".panel")) panel.hidden = panel.id !== "overview";
+    for (const tab of copy.querySelectorAll("[data-tab]")) tab.setAttribute("aria-current", String(tab.dataset.tab === "overview"));
+    const copyEdit = copy.querySelector("#edit");
+    copyEdit.setAttribute("aria-pressed", "false");
+    copyEdit.textContent = "编辑文字";
+    copy.querySelector("#status").textContent = "";
+    const url = URL.createObjectURL(new Blob(["<!doctype html>\n", copy.outerHTML], {type: "text/html;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = document.title.replace(/[<>:"/\\|?*]/g, "").slice(0, 100) + "（编辑副本）.html";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "已下载副本。";
+  });
+
+  show("overview");
+  followHash();
+</script>
+</body>
+</html>
