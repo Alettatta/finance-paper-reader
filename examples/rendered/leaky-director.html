@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>董事交叉任职网络中的信息泄露与创新趋同 · 论文逻辑图</title>
+<style>
+  :root { color-scheme: light; --paper: #f3efe8; --surface: #fffdf9; --ink: #261d19; --muted: #67584f; --accent: #763923; --line: #dfd1c4; --mark: #f8ece3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, "Microsoft YaHei", sans-serif; line-height: 1.55; }
+  button, a { font: inherit; }
+  button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: .3rem; cursor: pointer; padding: .44rem .7rem; }
+  a { color: var(--accent); text-underline-offset: .22em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .shell { max-width: 70rem; margin: auto; padding: 1.4rem clamp(.8rem, 3vw, 2.4rem) 2.8rem; }
+  header { border-bottom: 1px solid var(--line); padding: .6rem 0 1.15rem; }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1 { font: 650 clamp(1.55rem, 4vw, 2.6rem)/1.25 "Noto Serif SC", "Songti SC", "SimSun", serif; margin: .3rem 0; }
+  h2 { font-size: 1.18rem; margin: 0 0 .75rem; }
+  h3 { font-size: 1rem; line-height: 1.45; }
+  h4 { font-size: .98rem; margin-top: .35rem; }
+  .original-title, .source, .links, .status { font-size: .85rem; color: var(--muted); }
+  .controls, nav, .actions, .links { display: flex; flex-wrap: wrap; align-items: center; gap: .42rem .7rem; }
+  .controls { justify-content: space-between; border-bottom: 1px solid var(--line); padding: .65rem 0; }
+  nav button[aria-current="true"] { color: var(--surface); background: var(--accent); border-color: var(--accent); }
+  .panel { padding-top: 1rem; }
+  .chain { display: grid; }
+  .step, .detail-card { background: var(--surface); border: 1px solid var(--line); border-radius: .55rem; padding: .66rem 1rem; overflow-wrap: anywhere; }
+  .step { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.7fr); column-gap: 1rem; align-items: baseline; }
+  .links { grid-column: 2; margin-top: .3rem; }
+  .expand { margin-left: auto; }
+  .transition { display: flex; align-items: center; color: var(--accent); gap: .65rem; font-size: .84rem; margin-left: .95rem; min-height: 1.65rem; }
+  .transition > span { font-size: 1rem; font-weight: 700; }
+  .detail-card { margin-bottom: .72rem; padding: .9rem 1.15rem; }
+  .panel > .transition { margin-bottom: .56rem; }
+  .detail-card > * + * { margin-top: .46rem; }
+  .claim { font-weight: 560; }
+  .evidence { background: var(--mark); border-left: .18rem solid var(--accent); padding: .48rem .7rem; }
+  .evidence summary { cursor: pointer; font-size: .88rem; font-weight: 600; }
+  .evidence p { margin-top: .35rem; }
+  .limitation { color: var(--muted); font-size: .9rem; }
+  .notice { background: var(--mark); padding: .6rem .9rem; margin-top: .75rem; }
+  .notice ul { margin: .3rem 0; }
+  [data-edit] { white-space: pre-wrap; }
+  [contenteditable] { outline: 1px dashed var(--accent); outline-offset: 2px; }
+  @media (max-width: 40rem) {
+    .step { grid-template-columns: 1fr; gap: .28rem; }
+    .links { grid-column: 1; }
+    .controls { align-items: flex-start; }
+  }
+  @media print { body { background: white; } .controls, .source, .expand { display: none; } .step, .detail-card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header><p class="original-title" data-edit="original-title">Leaky Director Networks and Innovation Herding</p><h1 class="" data-edit="paper-title">董事交叉任职网络中的信息泄露与创新趋同</h1><a class="source" href="https://academic.oup.com/rfs/article/39/1/158/8202929" target="_blank" rel="noopener noreferrer">论文原文 ↗</a></header>
+  <div class="controls">
+    <nav aria-label="逻辑图视图"><button type="button" data-tab="overview" aria-controls="overview">总览</button><button type="button" data-tab="part-1" aria-controls="part-1">研究问题与企业后果</button><button type="button" data-tab="part-2" aria-controls="part-2">泄露机制、稳健性与边界</button></nav>
+    <div class="actions">
+      <button id="edit" type="button" aria-pressed="false">编辑文字</button>
+      <button id="save" type="button">保存 HTML 副本</button>
+      <span id="status" class="status" role="status"></span>
+    </div>
+  </div>
+
+  <main><section class="panel" id="overview"><h2>论证总览</h2><div class="chain"><article class="step"><h3 class="" data-edit="question-title">研究背景与研究问题｜竞争对手为何共享董事</h3><p class="claim" data-edit="question-claim">产品相似度越高，两家企业共享董事的情况总体越普遍。作者进一步追问，竞争者共享董事形成的网络是否会削弱企业的产品差异化。</p><div class="links"><a href="#question-ref-overlap"><span class="" data-edit="e-overlap-loc">原刊第 160 页，图 1 A–B 面板；第 171 页，第 3.1 节</span></a><a href="#section-question" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="question-transition">要解释共享董事为何可能影响产品市场，先明确技术传播的理论路径。</p></div><article class="step"><h3 class="" data-edit="hypotheses-title">理论与假说｜个体收益与行业外部性</h3><p class="claim" data-edit="hypotheses-claim">作者预测，直接竞争者之间的董事网络变密时，技术可能传播得更快，进而推高产品相似度并压低利润。</p><div class="links"><a href="#hypotheses-ref-theory"><span class="" data-edit="e-theory-loc">原刊第 165–166 页，第 1.1 节；附录 A</span></a><a href="#section-hypotheses" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="hypotheses-transition">理论说的是多家竞争者形成的网络，实证需要能度量焦点企业周围的连接。</p></div><article class="step"><h3 class="" data-edit="measurement-title">数据与测量｜焦点企业周围的网络有多密</h3><p class="claim" data-edit="measurement-claim">基准网络密度度量焦点企业的 TNIC-4 竞争对手彼此共享董事的比例。焦点企业自身是否共享董事是另一个变量。</p><div class="links"><a href="#measurement-ref-density"><span class="" data-edit="e-density-loc">原刊第 166–167 页，第 2 节；第 173–174 页，第 3.2 节</span></a><a href="#section-measurement" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="measurement-transition">先检查上一期密度与当期的产品及企业后果有没有相符的关系。</p></div><article class="step"><h3 class="" data-edit="baseline-title">基准回归｜密集网络与企业后果</h3><p class="claim" data-edit="baseline-claim">上一期董事网络密度较高时，本期产品总相似度和产品市场流动性较高，ROA 较低。</p><div class="links"><a href="#baseline-ref-table3"><span class="" data-edit="e-table3-loc">原刊第 173–174 页，表 3 A 面板，第（1）、（2）、（5）–（7）列及表注；式（1）</span></a><a href="#section-baseline" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="baseline-transition">企业可能自行选择网络暴露，再用 ISS 规则推动的密度变化重估。</p></div><article class="step"><h3 class="" data-edit="iss-title">内生性处理｜利用 ISS 投票建议规则的变化</h3><p class="claim" data-edit="iss-claim">ISS 在 2004 年改变对兼任多个董事席位者的投票建议。作者用受规则影响的同行来识别焦点企业周围网络密度的变化。</p><div class="links"><a href="#iss-ref-table5"><span class="" data-edit="e-table5-loc">原刊第 178–180 页，式（2）–（3），表 5 A、B 面板及图 3</span></a><a href="#section-iss" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="iss-transition">密度变化的证据仍无法说明传播渠道，改用影响泄露激励的法律变化。</p></div><article class="step"><h3 class="" data-edit="cow-title">机制检验｜法律约束能否改变泄露激励</h3><p class="claim" data-edit="cow-claim">如果信息泄露解释基准结果，竞争对手更广泛受到公司机会豁免政策影响时，网络密度与产品趋同的关系应该更强。</p><div class="links"><a href="#cow-ref-table7"><span class="" data-edit="e-table7-loc">原刊第 183–184 页，式（5），表 7 第（1）、（2）列；第 186 页，图 4</span></a><a href="#section-cow" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="cow-transition">再从企业整体结果转向年报中同一项技术的前后出现。</p></div><article class="step"><h3 class="" data-edit="diffusion-title">技术扩散｜追踪特定技术在年报里的先后出现</h3><p class="claim" data-edit="diffusion-claim">在网络更密且 COW 暴露较高时，上一期提及某技术的同行占比与焦点企业本期提及该技术的关系更强。</p><div class="links"><a href="#diffusion-ref-table8"><span class="" data-edit="e-table8-loc">原刊第 187–189 页，第 5 节，表 8 第（4）列</span></a><a href="#section-diffusion" class="expand">展开</a></div></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="diffusion-transition">结合网络口径和产品互补性的检验，归纳结论的适用范围。</p></div><article class="step"><h3 class="" data-edit="conclusion-title">研究结论｜密集董事网络可能伴随竞争性外部性</h3><p class="claim" data-edit="conclusion-claim">基准结果、规则变化和技术扩散分析共同支持作者的解释：直接竞争者之间的信息传播可能推动创新趋同，削弱差异化。</p><div class="links"><a href="#conclusion-ref-conclusion"><span class="" data-edit="e-conclusion-loc">原刊第 189–190 页，第 6 节；第 165–166 页，第 1.1 节</span></a><a href="#conclusion-ref-table8"><span class="" data-edit="e-table8-loc">原刊第 187–189 页，第 5 节，表 8 第（4）列</span></a><a href="#section-conclusion" class="expand">展开</a></div></article></div></section><section class="panel" id="part-1" hidden><h2>研究问题与企业后果</h2><article class="detail-card" id="section-question"><h3 class="" data-edit="question-title">研究背景与研究问题｜竞争对手为何共享董事</h3><p class="claim" data-edit="question-claim">产品相似度越高，两家企业共享董事的情况总体越普遍。作者进一步追问，竞争者共享董事形成的网络是否会削弱企业的产品差异化。</p><p class="" data-edit="question-note-0">专有技术帮助企业做出差异化产品，但跨企业任职的董事也可能接触到同行的专有信息。研究对象是由许多共享董事关系构成的网络，信息有可能在不直接共享董事的企业之间继续传递。</p><p class="" data-edit="question-note-1">原刊于 2025 年 7 月 15 日在线发表，编入 2026 年第 39 卷第 1 期。页码按期刊原刊标示。</p><details class="evidence" id="question-ref-overlap"><summary><span class="" data-edit="e-overlap-loc">原刊第 160 页，图 1 A–B 面板；第 171 页，第 3.1 节</span> · <span class="" data-edit="e-overlap-kind">描述事实</span></summary><p class="" data-edit="e-overlap-claim">按 10-K 文本得到的产品相似度越高，共享董事的企业对比例总体越高。</p><p class="limitation" data-edit="e-overlap-limit">这是企业对层面的描述关系，不能据此推断网络密度对企业结果的因果效应。</p></details></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="question-transition">要解释共享董事为何可能影响产品市场，先明确技术传播的理论路径。</p></div><article class="detail-card" id="section-hypotheses"><h3 class="" data-edit="hypotheses-title">理论与假说｜个体收益与行业外部性</h3><p class="claim" data-edit="hypotheses-claim">作者预测，直接竞争者之间的董事网络变密时，技术可能传播得更快，进而推高产品相似度并压低利润。</p><p class="" data-edit="hypotheses-note-0">单家企业加入网络可能接触到多家同行的技术，承担的主要代价是自身信息可能外泄。企业无法约束竞争对手的选择，即使全行业都可能因差异化丧失而受损，个体也可能愿意加入。</p><p class="" data-edit="hypotheses-note-1">**可检验预测（依据作者论证归纳）**。网络越密，直接竞争者之间的产品差异化越弱，技术跟进越快，盈利能力越低。产品具备互补性时，信息共享也可能改善产品。</p><details class="evidence" id="hypotheses-ref-theory"><summary><span class="" data-edit="e-theory-loc">原刊第 165–166 页，第 1.1 节；附录 A</span> · <span class="" data-edit="e-theory-kind">理论预测</span></summary><p class="" data-edit="e-theory-claim">协调失败模型说明，在行业利润可能较低的均衡里，单家企业仍可能选择接入网络，以获取同行技术。</p></details></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="hypotheses-transition">理论说的是多家竞争者形成的网络，实证需要能度量焦点企业周围的连接。</p></div><article class="detail-card" id="section-measurement"><h3 class="" data-edit="measurement-title">数据与测量｜焦点企业周围的网络有多密</h3><p class="claim" data-edit="measurement-claim">基准网络密度度量焦点企业的 TNIC-4 竞争对手彼此共享董事的比例。焦点企业自身是否共享董事是另一个变量。</p><p class="" data-edit="measurement-note-0">董事网络来自 BoardEx 和 ISS，财务和企业数据来自 CRSP/Compustat。TNIC 依据 10-K 产品描述的相似性识别随时间变化的竞争对手，TNIC-4 采用企业对产品相似度的前 1% 口径（原刊第 166–167 页）。</p><p class="" data-edit="measurement-note-1">**假设例子**：焦点企业 F 有 A、B、C 三个直接竞争对手。如果只有 A–B 和 B–C 共享董事，那么 F 周围的网络密度是 2÷3，即使 F 一位董事也没有与同行共享。</p><details class="evidence" id="measurement-ref-density"><summary><span class="" data-edit="e-density-loc">原刊第 166–167 页，第 2 节；第 173–174 页，第 3.2 节</span> · <span class="" data-edit="e-density-kind">变量定义</span></summary><p class="" data-edit="e-density-claim">以焦点企业的 TNIC-4 竞争对手为边界，分母是竞争对手可组成的企业对，分子是其中至少共享一名董事的企业对。</p></details></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="measurement-transition">先检查上一期密度与当期的产品及企业后果有没有相符的关系。</p></div><article class="detail-card" id="section-baseline"><h3 class="" data-edit="baseline-title">基准回归｜密集网络与企业后果</h3><p class="claim" data-edit="baseline-claim">上一期董事网络密度较高时，本期产品总相似度和产品市场流动性较高，ROA 较低。</p><p class="" data-edit="baseline-note-0">同期遗漏的行业变化或企业创新策略可能同时影响网络与业绩，因此需要识别产生密度变化的额外来源。</p><h4 class="" data-edit="baseline-sub-0">方法｜密度变化与下一期企业结果</h4><p class="" data-edit="baseline-sub-0-0">式（1）把上一期的竞争者网络密度与本期企业结果联系起来，控制企业规模、年龄与企业和年份固定效应。密度系数来自企业自身随时间的变化，标准误按企业与行业×年份双向聚类。</p><h4 class="" data-edit="baseline-sub-1">结果｜差异化和竞争压力分别怎么看</h4><p class="" data-edit="baseline-sub-1-0">产品总相似度上升直接契合产品差异化减弱。产品市场流动性刻画企业产品市场所受的竞争威胁。两列结果互相补充，各自对应不同指标。</p><details class="evidence" id="baseline-ref-table3"><summary><span class="" data-edit="e-table3-loc">原刊第 173–174 页，表 3 A 面板，第（1）、（2）、（5）–（7）列及表注；式（1）</span> · <span class="" data-edit="e-table3-kind">基准相关</span></summary><p class="" data-edit="e-table3-claim">上一期网络密度每高 1 个标准差，本期产品总相似度高 0.012 个标准差（1% 显著），ROA 低 0.008 个标准差（5% 显著），产品市场流动性高 0.022 个标准差（1% 显著）。</p><p class="limitation" data-edit="e-table3-limit">各列是标准化回归，系数不能按百分比或百分点解读。A 面板专利数量与价值的系数均未达到常用显著水平。</p></details></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="baseline-transition">企业可能自行选择网络暴露，再用 ISS 规则推动的密度变化重估。</p></div><article class="detail-card" id="section-iss"><h3 class="" data-edit="iss-title">内生性处理｜利用 ISS 投票建议规则的变化</h3><p class="claim" data-edit="iss-claim">ISS 在 2004 年改变对兼任多个董事席位者的投票建议。作者用受规则影响的同行来识别焦点企业周围网络密度的变化。</p><p class="" data-edit="iss-note-0">样本窗口为 1999–2008 年。以焦点企业在 2003 年是否有 TNIC-4 同行受到该规则影响定义暴露。第一阶段用暴露指标与规则实施后指标的交互项预测网络密度，再以预测的密度解释下一期结果（原刊第 178 页，式（2）及式（3））。</p><p class="" data-edit="iss-note-1">识别依赖对规则变化的解释，即它通过竞争者董事网络密度影响焦点企业的结果。若同行董事变化还有影响焦点企业结果的其他渠道，排除限制仍可能受挑战。</p><details class="evidence" id="iss-ref-table5"><summary><span class="" data-edit="e-table5-loc">原刊第 178–180 页，式（2）–（3），表 5 A、B 面板及图 3</span> · <span class="" data-edit="e-table5-kind">识别证据</span></summary><p class="" data-edit="e-table5-claim">第一阶段的处理×规则实施后系数为 −0.072（1% 显著）。第二阶段的产品总相似度系数为 0.171（5% 显著），ROA 系数为 −0.092（1% 显著）。</p><p class="limitation" data-edit="e-table5-limit">估计使用特定窗口和由冲击推动的密度变化，不能把系数与表 3 直接解释为同一个总体效应。</p></details></article></section><section class="panel" id="part-2" hidden><h2>泄露机制、稳健性与边界</h2><article class="detail-card" id="section-cow"><h3 class="" data-edit="cow-title">机制检验｜法律约束能否改变泄露激励</h3><p class="claim" data-edit="cow-claim">如果信息泄露解释基准结果，竞争对手更广泛受到公司机会豁免政策影响时，网络密度与产品趋同的关系应该更强。</p><p class="" data-edit="cow-note-0">以各州允许公司机会豁免（COW）的时间和同行的注册州为基础，计算已受法律变化影响的 TNIC-4 同行占比。占比高于全样本中位数记为高暴露，计算排除焦点企业本身，也无需看到同行实际采用豁免（原刊第 181、183 页）。</p><p class="" data-edit="cow-note-1">回归把网络密度与高暴露指标交互。密度主项是低暴露组的斜率，交互项是高暴露组相对低暴露组的斜率差。</p><details class="evidence" id="cow-ref-table7"><summary><span class="" data-edit="e-table7-loc">原刊第 183–184 页，式（5），表 7 第（1）、（2）列；第 186 页，图 4</span> · <span class="" data-edit="e-table7-kind">机制证据</span></summary><p class="" data-edit="e-table7-claim">高 COW 暴露与密度的交互项在产品总相似度列为 0.028（1% 显著），在 ROA 列为 −0.017（5% 显著）。</p><p class="limitation" data-edit="e-table7-limit">证据来自泄露激励的间接变化，作者没有直接观察董事传递哪项技术。</p></details></article><div class="transition"><span aria-hidden="true">↓</span><p class="" data-edit="cow-transition">再从企业整体结果转向年报中同一项技术的前后出现。</p></div><article class="detail-card" id="section-diffusion"><h3 class="" data-edit="diffusion-title">技术扩散｜追踪特定技术在年报里的先后出现</h3><p class="claim" data-edit="diffusion-claim">在网络更密且 COW 暴露较高时，上一期提及某技术的同行占比与焦点企业本期提及该技术的关系更强。</p><p class="" data-edit="diffusion-note-0">作者从年报文本构造 699 项技术的词表，以企业×技术×年份为观察单位，比较焦点企业本期是否提及该技术与同行上期提及占比。该回归同时包含企业固定效应和技术×年份固定效应（原刊第 187–188 页）。</p><p class="" data-edit="diffusion-note-1">三重交互项检验密度增强同行技术与焦点企业跟进的关系时，这种增强是否还随 COW 高暴露进一步改变。它不是高暴露组的全部斜率。</p><p class="" data-edit="diffusion-note-2">表 8 列（4）的系数与括号内标准误之比约为 5.23，正文第 189 页另报告 t 为 6.6。原文未解释两处差异，本笔记依据表内星号记显著性。</p><details class="evidence" id="diffusion-ref-table8"><summary><span class="" data-edit="e-table8-loc">原刊第 187–189 页，第 5 节，表 8 第（4）列</span> · <span class="" data-edit="e-table8-kind">机制证据</span></summary><p class="" data-edit="e-table8-claim">同行上一期技术占比×董事网络密度×高 COW 暴露的三重交互项为 0.136（标准误 0.026，表中标记为 1% 显著）。</p><p class="limitation" data-edit="e-table8-limit">技术使用由 10-K 中的文字提及代理。部分提及可能是对其他企业的描述，不能据此直接确认焦点企业采用了技术或董事实际泄露了信息。</p></details></article><article class="detail-card" id="section-limits"><h3 class="" data-edit="limits-title">稳健性与适用边界｜区分网络口径和产品互补性</h3><p class="claim" data-edit="limits-claim">要求焦点企业接入网络后，主要基准方向仍可见；较远竞争者则出现不同的关系。</p><p class="" data-edit="limits-note-0">表 3 的 B、C 面板分别要求焦点企业接入较广的董事交叉任职网络、或与 TNIC-4 同行直接共享董事，未满足条件时把密度置零。D 面板还允许不同企业董事通过第三方组织任职产生联系。这些改变检验基准结论对连线与接入定义的敏感性。</p><p class="" data-edit="limits-note-1">较远同业定义为处于 TNIC-2 而不在 TNIC-4 的企业。表 4 将两种密度放进同一回归，比较直接竞争者和较远同业的关系。后一类企业可能更具产品互补性，研究没有逐对确认互补。</p><details class="evidence" id="limits-ref-table3-connection"><summary><span class="" data-edit="e-table3-connection-loc">原刊第 173–175 页，表 3 B–D 面板及第 3.2 节</span> · <span class="" data-edit="e-table3-connection-kind">稳健性</span></summary><p class="" data-edit="e-table3-connection-claim">改用三种接入口径后，产品总相似度的密度系数仍为正，ROA 的密度系数仍为负。</p></details><details class="evidence" id="limits-ref-table4"><summary><span class="" data-edit="e-table4-loc">原刊第 176–177 页，第 3.3 节，表 4 第（1）、（2）列</span> · <span class="" data-edit="e-table4-kind">适用边界</span></summary><p class="" data-edit="e-table4-claim">控制直接竞争者密度后，较远同业的密度系数在产品总相似度列为 −0.023、在 ROA 列为 0.013，均在 1% 水平显著。</p><p class="limitation" data-edit="e-table4-limit">距离远近来自文本相似度，较远同业可能更互补，不等于所有较远同业都具有互补产品。</p></details></article><article class="detail-card" id="section-conclusion"><h3 class="" data-edit="conclusion-title">研究结论｜密集董事网络可能伴随竞争性外部性</h3><p class="claim" data-edit="conclusion-claim">基准结果、规则变化和技术扩散分析共同支持作者的解释：直接竞争者之间的信息传播可能推动创新趋同，削弱差异化。</p><p class="" data-edit="conclusion-note-0">论文的贡献在于把共享董事从企业对关系扩展为市场网络，并用具体技术的先后出现检验扩散。基准回归、规则变化与技术跟进分别提供不同层次的证据。</p><p class="" data-edit="conclusion-note-1">对企业不利的竞争压力与消费者是否受益是两个问题。低价格或质量提高是作者提出的可能性，论文没有测量消费者福利。</p><details class="evidence" id="conclusion-ref-conclusion"><summary><span class="" data-edit="e-conclusion-loc">原刊第 189–190 页，第 6 节；第 165–166 页，第 1.1 节</span> · <span class="" data-edit="e-conclusion-kind">综合结论</span></summary><p class="" data-edit="e-conclusion-claim">竞争网络中的技术传播可能让单个企业接触同行技术，同时削弱市场内的产品差异化。</p><p class="limitation" data-edit="e-conclusion-limit">论文没有直接估计消费者的价格、质量或福利后果。</p></details><details class="evidence" id="conclusion-ref-table8"><summary><span class="" data-edit="e-table8-loc">原刊第 187–189 页，第 5 节，表 8 第（4）列</span> · <span class="" data-edit="e-table8-kind">机制证据</span></summary><p class="" data-edit="e-table8-claim">同行上一期技术占比×董事网络密度×高 COW 暴露的三重交互项为 0.136（标准误 0.026，表中标记为 1% 显著）。</p><p class="limitation" data-edit="e-table8-limit">技术使用由 10-K 中的文字提及代理。部分提及可能是对其他企业的描述，不能据此直接确认焦点企业采用了技术或董事实际泄露了信息。</p></details></article></section></main>
+</div>
+<script>
+  const tabs = Array.from(document.querySelectorAll("[data-tab]"));
+  const panels = Array.from(document.querySelectorAll(".panel"));
+  const fields = Array.from(document.querySelectorAll("[data-edit]"));
+  const edit = document.getElementById("edit");
+  const status = document.getElementById("status");
+
+  function show(id) {
+    for (const tab of tabs) tab.setAttribute("aria-current", String(tab.dataset.tab === id));
+    for (const panel of panels) panel.hidden = panel.id !== id;
+  }
+
+  function followHash() {
+    const id = window.location.hash.slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    const panel = target.closest(".panel");
+    if (!panel) return;
+    show(panel.id);
+    if (target instanceof HTMLDetailsElement) target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      window.history.replaceState(null, "", "#" + tab.dataset.tab);
+      show(tab.dataset.tab);
+    });
+  }
+
+  document.querySelector("main").addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && event.target.closest("[contenteditable]")) {
+      event.preventDefault();
+      return;
+    }
+    if (link && window.location.hash === link.getAttribute("href")) followHash();
+  });
+  window.addEventListener("hashchange", followHash);
+
+  function setEditing(active) {
+    for (const field of fields) {
+      if (active) field.setAttribute("contenteditable", "plaintext-only");
+      else field.removeAttribute("contenteditable");
+    }
+    edit.setAttribute("aria-pressed", String(active));
+    edit.textContent = active ? "结束编辑" : "编辑文字";
+  }
+
+  edit.addEventListener("click", () => {
+    const active = edit.getAttribute("aria-pressed") === "false";
+    setEditing(active);
+    status.textContent = active ? "点击正文编辑，保存后写入副本。" : "";
+  });
+
+  for (const field of fields) {
+    field.addEventListener("input", () => {
+      for (const other of fields) {
+        if (other !== field && other.dataset.edit === field.dataset.edit) other.textContent = field.innerText;
+      }
+      if (field.dataset.edit === "paper-title") document.title = field.innerText + " · 论文逻辑图";
+    });
+  }
+
+  document.getElementById("save").addEventListener("click", () => {
+    const copy = document.documentElement.cloneNode(true);
+    for (const [index, field] of Array.from(copy.querySelectorAll("[data-edit]")).entries()) {
+      field.textContent = fields[index].innerText;
+      field.removeAttribute("contenteditable");
+    }
+    for (const panel of copy.querySelectorAll(".panel")) panel.hidden = panel.id !== "overview";
+    for (const tab of copy.querySelectorAll("[data-tab]")) tab.setAttribute("aria-current", String(tab.dataset.tab === "overview"));
+    const copyEdit = copy.querySelector("#edit");
+    copyEdit.setAttribute("aria-pressed", "false");
+    copyEdit.textContent = "编辑文字";
+    copy.querySelector("#status").textContent = "";
+    const url = URL.createObjectURL(new Blob(["<!doctype html>\n", copy.outerHTML], {type: "text/html;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = document.title.replace(/[<>:"/\\|?*]/g, "").slice(0, 100) + "（编辑副本）.html";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "已下载副本。";
+  });
+
+  show("overview");
+  followHash();
+</script>
+</body>
+</html>

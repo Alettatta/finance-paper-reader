@@ -16,8 +16,10 @@
 
 | 类型 | 公共示例 | 检查重点 |
 |---|---|---|
-| 公司金融 | [Leaky Director Networks and Innovation Herding](https://doi.org/10.1093/rfs/hhaf048) · [证据记录](examples/leaky-director.json) | 竞争者网络密度与焦点企业自身连接，基准关联、内生性、泄露机制与适用边界 |
-| 资产定价 | [Betting Against Beta](https://doi.org/10.1016/j.jfineco.2013.10.005) · [证据记录](examples/betting-against-beta.json) | 组合如何构造、相对什么基准、月度 Alpha 与年化夏普、融资约束证据的边界 |
+| 公司金融 | [原论文](https://doi.org/10.1093/rfs/hhaf048) · [笔记](examples/rendered/leaky-director.md) · [逻辑图](examples/rendered/leaky-director.html) · [证据记录](examples/leaky-director.json) | 竞争者网络密度与焦点企业自身连接，基准关联、内生性、泄露机制与适用边界 |
+| 资产定价 | [原论文](https://doi.org/10.1016/j.jfineco.2013.10.005) · [笔记](examples/rendered/betting-against-beta.md) · [逻辑图](examples/rendered/betting-against-beta.html) · [证据记录](examples/betting-against-beta.json) | 组合如何构造、相对什么基准、月度 Alpha 与年化夏普、融资约束证据的边界 |
+
+从 GitHub 下载逻辑图 HTML 到电脑后，在浏览器中打开。
 
 从仓库根目录复现两组示例：
 
