@@ -51,27 +51,108 @@
   }
   @media print { body { background: white; } .controls, .source, .expand { display: none; } .step, .detail-card { break-inside: avoid; } }
 </style>
+<style>
+  /* The uploaded template's purple sheet, horizontal reading rows and evidence gallery. */
+  @font-face { font-family: PaperLatin; src: local("Times New Roman"), local("TimesNewRomanPSMT"); font-weight: 400; unicode-range: U+0000-024F,U+0370-03FF,U+2000-206F,U+2190-21FF,U+2212; }
+  @font-face { font-family: PaperLatin; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"); font-weight: 600 900; unicode-range: U+0000-024F,U+0370-03FF,U+2000-206F,U+2190-21FF,U+2212; }
+  :root { --paper:#f4f0f6; --surface:#fff; --ink:#291d31; --muted:#65516f; --line:#d2bddb; --accent:#5c196c; --mark:#f3edf6; }
+  body, h1 { font-family: PaperLatin, "Times New Roman", "KaiTi", "楷体", "STKaiti", "Kaiti SC", serif; }
+  body { font-size: 17px; line-height: 1.38; }
+  .shell { max-width: 82rem; padding: .75rem 1.35rem 1.5rem; }
+  .toolbar { border: 0; padding: 0 0 .72rem; gap: .65rem; }
+  .sheet { background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 32px #4c285813; padding: 1.1rem 1.5rem 1.25rem; }
+  .mast { border: 0; margin: 0 0 .62rem; padding: 0; }
+  .mast h1 { color: var(--accent); line-height: 1.12; margin: .13rem 0; }
+  .english { color:var(--accent); font-size: .95rem; }
+  .logic-strip { background: var(--mark); color: var(--accent); padding: .35rem .55rem; margin-bottom: .65rem; }
+  .strip-arrow { color: #895895; padding: 0 .35em; }
+  .map-row, .method-grid, .evidence-gallery { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 1rem; margin-bottom: .65rem; }
+  .step.map-card { display: block; position: relative; padding: 0; border-color: var(--line); border-radius: .4rem; }
+  .map-card > h3, .method-row > h2 { color: white; background: var(--accent); padding: .33rem .65rem; border-radius: .32rem .32rem 0 0; font-size: 1.04rem; margin: 0; }
+  .map-body { padding: .4rem .65rem; font-size: .93rem; line-height: 1.32; }
+  .map-body .claim { font-weight: 600; }
+  .why-next { color: var(--accent); border-left: 2px solid var(--line); padding-left: .38rem; margin-top: .37rem; }
+  .why-next::before { content: "承接 · "; font-weight: 700; }
+  .map-row .map-card:not(:last-child)::after, .method-grid .map-card:not(:last-child)::after { position: absolute; left: 100%; width: 1rem; top: 1rem; text-align: center; content: "➜"; color: #895895; }
+  .method-row { border: 1px solid var(--line); border-radius: .4rem; margin-bottom: .65rem; }
+  .method-grid { padding: .45rem .55rem; margin: 0; }
+  .method-grid .map-card { background: #faf7fb; }
+  .method-grid .map-card > h3 { color: var(--accent); background: transparent; padding-bottom: 0; }
+  .links { margin-top: .3rem; font-size: .81rem; gap: .2rem .55rem; line-height: 1.25; }
+  .links a:not(.expand) { color: var(--muted); }
+  .evidence-gallery { gap: .86rem; }
+  .visual-card { margin: .46rem 0; min-width: 0; }
+  .evidence-gallery .visual-card { margin: 0; }
+  .figure-button { padding: 0; width: 100%; display: block; background: white; border: 1px solid #d9c8df; line-height: 0; }
+  .figure-button img { width: 100%; max-height: 16rem; object-fit: contain; display: block; }
+  .evidence-gallery .figure-button img { height: clamp(78px, 8vw, 110px); object-fit: contain; }
+  figcaption { color: var(--muted); font-size: .84rem; line-height: 1.25; padding-top: .18rem; }
+  figcaption small { display: block; font-size: .78rem; }
+  .evidence-gallery figcaption small { display: none; }
+  .detail-panel .detail-card { padding: 0 0 .75rem; }
+  .detail-panel .detail-card > h3 { background:var(--accent); color:#fff; padding:.35rem .72rem; border-radius:.4rem .4rem 0 0; }
+  .detail-panel .detail-card > :not(h3) { margin-left: .75rem; margin-right: .75rem; }
+  .assessment { color: var(--accent); }
+  .assessment::before { content: "证据裁定 · "; font-weight: bold; }
+  .panel > .evidence + .evidence { margin-top: .55rem; }
+  dialog { width: min(1100px, 94vw); max-height: 94vh; border: 1px solid var(--line); border-radius: .5rem; color: var(--ink); background: var(--surface); }
+  dialog::backdrop { background: #23112bc9; }
+  .dialog-head { display:flex; justify-content: space-between; align-items:center; gap: .7rem; margin-bottom: .5rem; }
+  #zoom-image { display: block; width: 100%; height: auto; }
+  #zoom-credit { color: var(--muted); margin-top: .42rem; font-size: .84rem; }
+  @media(max-width: 56rem) {
+    .map-row, .method-grid, .evidence-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .map-card::after { display: none; }
+  }
+  @media(max-width: 34rem) {
+    .shell { padding: .5rem .55rem; }
+    .sheet { padding: .8rem; }
+    .map-row, .method-grid, .evidence-gallery { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media print {
+    .sheet { box-shadow: none; border: 0; print-color-adjust: exact; }
+    .overview { padding: 0; }
+    .overview .map-row, .overview .method-grid, .overview .evidence-gallery { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+    .overview .map-body { font-size: .83rem; }
+    .overview .links { font-size: .72rem; }
+    .figure-button img { max-height: 11rem; }
+    .overview .evidence-gallery img { height: 75px; }
+    dialog { display: none !important; }
+  }
+  @page { size: A4 landscape; margin: 8mm; }
+</style>
 </head>
 <body>
 <div class="shell">
-  <header>@@MASTHEAD@@</header>
-  <div class="controls">
+  <div class="controls toolbar">
     <nav aria-label="逻辑图视图">@@NAV@@</nav>
     <div class="actions">
       <button id="edit" type="button" aria-pressed="false">编辑文字</button>
       <button id="save" type="button">保存 HTML 副本</button>
+      <button id="print" type="button">打印当前页</button>
       <span id="status" class="status" role="status"></span>
     </div>
   </div>
-@@NOTICE@@
   <main>@@PANELS@@</main>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="dialog-head"><h2 id="zoom-title">图表照片</h2><form method="dialog"><button>关闭</button></form></div>
+    <img id="zoom-image" alt="">
+    <p id="zoom-credit"></p>
+  </dialog>
 </div>
+<script id="visual-sources" type="application/json">@@VISUALS@@</script>
 <script>
   const tabs = Array.from(document.querySelectorAll("[data-tab]"));
   const panels = Array.from(document.querySelectorAll(".panel"));
   const fields = Array.from(document.querySelectorAll("[data-edit]"));
   const edit = document.getElementById("edit");
   const status = document.getElementById("status");
+  const photos = JSON.parse(document.getElementById("visual-sources").textContent);
+  const zoom = document.getElementById("zoom");
+  const zoomImage = document.getElementById("zoom-image");
+  for (const img of document.querySelectorAll("[data-picture]")) img.src = photos[img.dataset.picture];
+  zoom.addEventListener("close", () => zoomImage.removeAttribute("src"));
+  document.getElementById("print").addEventListener("click", () => window.print());
 
   function show(id) {
     for (const tab of tabs) tab.setAttribute("aria-current", String(tab.dataset.tab === id));
@@ -97,6 +178,20 @@
   }
 
   document.querySelector("main").addEventListener("click", (event) => {
+    if (event.target.closest("summary") && event.target.closest("[contenteditable]")) {
+      event.preventDefault();
+      return;
+    }
+    const figure = event.target.closest("[data-visual]");
+    if (figure) {
+      const image = figure.querySelector("img");
+      zoomImage.src = photos[figure.dataset.visual];
+      zoomImage.alt = image.alt;
+      document.getElementById("zoom-title").textContent = image.alt;
+      document.getElementById("zoom-credit").textContent = figure.closest("figure").querySelector("figcaption small").textContent;
+      zoom.showModal();
+      return;
+    }
     const link = event.target.closest('a[href^="#"]');
     if (link && event.target.closest("[contenteditable]")) {
       event.preventDefault();
@@ -137,6 +232,8 @@
       field.removeAttribute("contenteditable");
     }
     for (const panel of copy.querySelectorAll(".panel")) panel.hidden = panel.id !== "overview";
+    for (const photo of copy.querySelectorAll("[data-picture], #zoom-image")) photo.removeAttribute("src");
+    copy.querySelector("#zoom").removeAttribute("open");
     for (const tab of copy.querySelectorAll("[data-tab]")) tab.setAttribute("aria-current", String(tab.dataset.tab === "overview"));
     const copyEdit = copy.querySelector("#edit");
     copyEdit.setAttribute("aria-pressed", "false");

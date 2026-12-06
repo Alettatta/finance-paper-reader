@@ -2,9 +2,14 @@
   "metadata": {
     "title": "Leaky Director Networks and Innovation Herding",
     "subtitle": "董事交叉任职网络中的信息泄露与创新趋同",
-    "authors": ["Felipe Cabezon", "Gerard Hoberg"],
+    "authors": [
+      "Felipe Cabezon",
+      "Gerard Hoberg"
+    ],
     "year": "2025-07-15",
-    "tags": ["RFS"],
+    "tags": [
+      "RFS"
+    ],
     "url": "https://academic.oup.com/rfs/article/39/1/158/8202929"
   },
   "sections": [
@@ -12,7 +17,9 @@
       "id": "question",
       "title": "研究背景与研究问题｜竞争对手为何共享董事",
       "claim": "产品相似度越高，两家企业共享董事的情况总体越普遍。作者进一步追问，竞争者共享董事形成的网络是否会削弱企业的产品差异化。",
-      "evidence": ["overlap"],
+      "evidence": [
+        "overlap"
+      ],
       "notes": [
         "专有技术帮助企业做出差异化产品，但跨企业任职的董事也可能接触到同行的专有信息。研究对象是由许多共享董事关系构成的网络，信息有可能在不直接共享董事的企业之间继续传递。",
         "原刊于 2025 年 7 月 15 日在线发表，编入 2026 年第 39 卷第 1 期。页码按期刊原刊标示。"
@@ -22,7 +29,9 @@
       "id": "hypotheses",
       "title": "理论与假说｜个体收益与行业外部性",
       "claim": "作者预测，直接竞争者之间的董事网络变密时，技术可能传播得更快，进而推高产品相似度并压低利润。",
-      "evidence": ["theory"],
+      "evidence": [
+        "theory"
+      ],
       "notes": [
         "单家企业加入网络可能接触到多家同行的技术，承担的主要代价是自身信息可能外泄。企业无法约束竞争对手的选择，即使全行业都可能因差异化丧失而受损，个体也可能愿意加入。",
         "**可检验预测（依据作者论证归纳）**。网络越密，直接竞争者之间的产品差异化越弱，技术跟进越快，盈利能力越低。产品具备互补性时，信息共享也可能改善产品。"
@@ -32,7 +41,9 @@
       "id": "measurement",
       "title": "数据与测量｜焦点企业周围的网络有多密",
       "claim": "基准网络密度度量焦点企业的 TNIC-4 竞争对手彼此共享董事的比例。焦点企业自身是否共享董事是另一个变量。",
-      "evidence": ["density"],
+      "evidence": [
+        "density"
+      ],
       "notes": [
         "董事网络来自 BoardEx 和 ISS，财务和企业数据来自 CRSP/Compustat。TNIC 依据 10-K 产品描述的相似性识别随时间变化的竞争对手，TNIC-4 采用企业对产品相似度的前 1% 口径（原刊第 166–167 页）。",
         "**假设例子**：焦点企业 F 有 A、B、C 三个直接竞争对手。如果只有 A–B 和 B–C 共享董事，那么 F 周围的网络密度是 2÷3，即使 F 一位董事也没有与同行共享。"
@@ -42,13 +53,15 @@
       "id": "baseline",
       "title": "基准回归｜密集网络与企业后果",
       "claim": "上一期董事网络密度较高时，本期产品总相似度和产品市场流动性较高，ROA 较低。",
-      "evidence": ["table3"],
+      "evidence": [
+        "table3"
+      ],
       "notes": [
         "同期遗漏的行业变化或企业创新策略可能同时影响网络与业绩，因此需要识别产生密度变化的额外来源。"
       ],
       "subsections": [
         {
-          "title": "方法｜密度变化与下一期企业结果",
+          "title": "方法｜用上一期网络密度比较本期企业结果",
           "notes": [
             "式（1）把上一期的竞争者网络密度与本期企业结果联系起来，控制企业规模、年龄与企业和年份固定效应。密度系数来自企业自身随时间的变化，标准误按企业与行业×年份双向聚类。"
           ]
@@ -65,38 +78,48 @@
       "id": "iss",
       "title": "内生性处理｜利用 ISS 投票建议规则的变化",
       "claim": "ISS 在 2004 年改变对兼任多个董事席位者的投票建议。作者用受规则影响的同行来识别焦点企业周围网络密度的变化。",
-      "evidence": ["table5"],
+      "evidence": [
+        "table5"
+      ],
       "notes": [
         "样本窗口为 1999–2008 年。以焦点企业在 2003 年是否有 TNIC-4 同行受到该规则影响定义暴露。第一阶段用暴露指标与规则实施后指标的交互项预测网络密度，再以预测的密度解释下一期结果（原刊第 178 页，式（2）及式（3））。",
-        "识别依赖对规则变化的解释，即它通过竞争者董事网络密度影响焦点企业的结果。若同行董事变化还有影响焦点企业结果的其他渠道，排除限制仍可能受挑战。"
+        "识别依赖对规则变化的解释，即它通过竞争者董事网络密度影响焦点企业的结果。若同行董事变化还有影响焦点企业结果的其他渠道，排除限制仍可能受挑战。",
+        "图 3 检查第一阶段的事前趋势。受影响与未受影响企业仍可能受到其他同时发生的差异性冲击。排除限制需要额外论证，不能用图 3 的趋势图替代。"
       ]
     },
     {
       "id": "cow",
       "title": "机制检验｜法律约束能否改变泄露激励",
       "claim": "如果信息泄露解释基准结果，竞争对手更广泛受到公司机会豁免政策影响时，网络密度与产品趋同的关系应该更强。",
-      "evidence": ["table7"],
+      "evidence": [
+        "table7"
+      ],
       "notes": [
         "以各州允许公司机会豁免（COW）的时间和同行的注册州为基础，计算已受法律变化影响的 TNIC-4 同行占比。占比高于全样本中位数记为高暴露，计算排除焦点企业本身，也无需看到同行实际采用豁免（原刊第 181、183 页）。",
-        "回归把网络密度与高暴露指标交互。密度主项是低暴露组的斜率，交互项是高暴露组相对低暴露组的斜率差。"
+        "回归把网络密度与高暴露指标交互。密度主项是低暴露组的斜率，交互项是高暴露组相对低暴露组的斜率差。",
+        "图 4 检查 COW 生效前后密度系数的动态变化。法律资格的激励解释与实证结果相容，但无法识别是哪位董事传递了何种信息。"
       ]
     },
     {
       "id": "diffusion",
       "title": "技术扩散｜追踪特定技术在年报里的先后出现",
-      "claim": "在网络更密且 COW 暴露较高时，上一期提及某技术的同行占比与焦点企业本期提及该技术的关系更强。",
-      "evidence": ["table8"],
+      "claim": "在网络更密且同行受 COW 冲击比例更高时，上一期提及某技术的同行占比与焦点企业本期提及该技术的关系更强。",
+      "evidence": [
+        "table8"
+      ],
       "notes": [
         "作者从年报文本构造 699 项技术的词表，以企业×技术×年份为观察单位，比较焦点企业本期是否提及该技术与同行上期提及占比。该回归同时包含企业固定效应和技术×年份固定效应（原刊第 187–188 页）。",
-        "三重交互项检验密度增强同行技术与焦点企业跟进的关系时，这种增强是否还随 COW 高暴露进一步改变。它不是高暴露组的全部斜率。",
-        "表 8 列（4）的系数与括号内标准误之比约为 5.23，正文第 189 页另报告 t 为 6.6。原文未解释两处差异，本笔记依据表内星号记显著性。"
+        "三重交互项检验：密度每增强一单位的同行技术跟进关系，是否随受 COW 冲击的同行占比改变。这里 COW 是连续比例，表 7 则采用是否高于全样本中位数的指标。三重交互不是任何给定暴露水平下的全部斜率。"
       ]
     },
     {
       "id": "limits",
       "title": "稳健性与适用边界｜区分网络口径和产品互补性",
       "claim": "要求焦点企业接入网络后，主要基准方向仍可见；较远竞争者则出现不同的关系。",
-      "evidence": ["table3-connection", "table4"],
+      "evidence": [
+        "table3-connection",
+        "table4"
+      ],
       "notes": [
         "表 3 的 B、C 面板分别要求焦点企业接入较广的董事交叉任职网络、或与 TNIC-4 同行直接共享董事，未满足条件时把密度置零。D 面板还允许不同企业董事通过第三方组织任职产生联系。这些改变检验基准结论对连线与接入定义的敏感性。",
         "较远同业定义为处于 TNIC-2 而不在 TNIC-4 的企业。表 4 将两种密度放进同一回归，比较直接竞争者和较远同业的关系。后一类企业可能更具产品互补性，研究没有逐对确认互补。"
@@ -106,7 +129,10 @@
       "id": "conclusion",
       "title": "研究结论｜密集董事网络可能伴随竞争性外部性",
       "claim": "基准结果、规则变化和技术扩散分析共同支持作者的解释：直接竞争者之间的信息传播可能推动创新趋同，削弱差异化。",
-      "evidence": ["conclusion", "table8"],
+      "evidence": [
+        "conclusion",
+        "table8"
+      ],
       "notes": [
         "论文的贡献在于把共享董事从企业对关系扩展为市场网络，并用具体技术的先后出现检验扩散。基准回归、规则变化与技术跟进分别提供不同层次的证据。",
         "对企业不利的竞争压力与消费者是否受益是两个问题。低价格或质量提高是作者提出的可能性，论文没有测量消费者福利。"
@@ -119,81 +145,310 @@
       "loc": "原刊第 160 页，图 1 A–B 面板；第 171 页，第 3.1 节",
       "kind": "描述事实",
       "statement": "按 10-K 文本得到的产品相似度越高，共享董事的企业对比例总体越高。",
-      "limit": "这是企业对层面的描述关系，不能据此推断网络密度对企业结果的因果效应。"
+      "limit": "这是企业对层面的描述关系，不能据此推断网络密度对企业结果的因果效应。",
+      "assessment": "支持以直接竞争者共享董事为破题事实。企业对的相关性不是网络密度对企业结果的识别证据。",
+      "visuals": [
+        "figure-1"
+      ]
     },
     {
       "id": "theory",
       "loc": "原刊第 165–166 页，第 1.1 节；附录 A",
       "kind": "理论预测",
-      "statement": "协调失败模型说明，在行业利润可能较低的均衡里，单家企业仍可能选择接入网络，以获取同行技术。"
+      "statement": "协调失败模型说明，在行业利润可能较低的均衡里，单家企业仍可能选择接入网络，以获取同行技术。",
+      "assessment": "这是模型推出的方向和边界。由同一机制归纳出的可检验预测，应与作者明示的模型结论区分。"
     },
     {
       "id": "density",
       "loc": "原刊第 166–167 页，第 2 节；第 173–174 页，第 3.2 节",
       "kind": "变量定义",
-      "statement": "以焦点企业的 TNIC-4 竞争对手为边界，分母是竞争对手可组成的企业对，分子是其中至少共享一名董事的企业对。"
+      "statement": "以焦点企业的 TNIC-4 竞争对手为边界，分母是竞争对手可组成的企业对，分子是其中至少共享一名董事的企业对。",
+      "assessment": "网络密度按焦点企业周围竞争者彼此的连接计算。分母为竞争者可组成的企业对，焦点企业是否接入是独立条件。"
     },
     {
       "id": "table3",
       "loc": "原刊第 173–174 页，表 3 A 面板，第（1）、（2）、（5）–（7）列及表注；式（1）",
       "kind": "基准相关",
       "statement": "上一期网络密度每高 1 个标准差，本期产品总相似度高 0.012 个标准差（1% 显著），ROA 低 0.008 个标准差（5% 显著），产品市场流动性高 0.022 个标准差（1% 显著）。",
-      "limit": "各列是标准化回归，系数不能按百分比或百分点解读。A 面板专利数量与价值的系数均未达到常用显著水平。"
+      "limit": "各列是标准化回归，系数不能按百分比或百分点解读。A 面板专利数量与价值的系数均未达到常用显著水平。",
+      "assessment": "基准是同一企业随时间变化的条件相关。产品总相似度与流动性回答不同问题，专利数量及总价值在基准列均未达到常用显著水平。",
+      "visuals": [
+        "table-3-ab",
+        "table-3-cd"
+      ]
     },
     {
       "id": "table5",
       "loc": "原刊第 178–180 页，式（2）–（3），表 5 A、B 面板及图 3",
       "kind": "识别证据",
       "statement": "第一阶段的处理×规则实施后系数为 −0.072（1% 显著）。第二阶段的产品总相似度系数为 0.171（5% 显著），ROA 系数为 −0.092（1% 显著）。",
-      "limit": "估计使用特定窗口和由冲击推动的密度变化，不能把系数与表 3 直接解释为同一个总体效应。"
+      "limit": "估计使用特定窗口和由冲击推动的密度变化，不能把系数与表 3 直接解释为同一个总体效应。",
+      "assessment": "规则冲击提供可能外生的网络密度变动。图 3 服务于第一阶段趋势判断，不能排除规则通过其他渠道影响焦点企业。样本与表 3 不同。",
+      "visuals": [
+        "table-5",
+        "figure-3"
+      ]
     },
     {
       "id": "table7",
       "loc": "原刊第 183–184 页，式（5），表 7 第（1）、（2）列；第 186 页，图 4",
       "kind": "机制证据",
       "statement": "高 COW 暴露与密度的交互项在产品总相似度列为 0.028（1% 显著），在 ROA 列为 −0.017（5% 显著）。",
-      "limit": "证据来自泄露激励的间接变化，作者没有直接观察董事传递哪项技术。"
+      "limit": "证据来自泄露激励的间接变化，作者没有直接观察董事传递哪项技术。",
+      "assessment": "交互项检验高、低法律暴露下密度斜率之差。结果符合泄露激励的机制预测，仍取决于法律变化如何影响同行结果。",
+      "visuals": [
+        "table-7",
+        "figure-4"
+      ]
     },
     {
       "id": "table8",
       "loc": "原刊第 187–189 页，第 5 节，表 8 第（4）列",
       "kind": "机制证据",
-      "statement": "同行上一期技术占比×董事网络密度×高 COW 暴露的三重交互项为 0.136（标准误 0.026，表中标记为 1% 显著）。",
-      "limit": "技术使用由 10-K 中的文字提及代理。部分提及可能是对其他企业的描述，不能据此直接确认焦点企业采用了技术或董事实际泄露了信息。"
+      "statement": "上一期提及该技术的同行占比×董事网络密度×受 COW 冲击的同行占比的三重交互项为 0.136（标准误 0.026，表中标记为 1% 显著）。",
+      "limit": "技术使用由 10-K 中的文字提及代理。部分提及可能是对其他企业的描述，不能据此直接确认焦点企业采用了技术或董事实际泄露了信息。由表内系数和标准误相除约得 5.23，正文第 189 页却报告 t 为 6.6。原文未解释差异，显著性按表中星号记录。",
+      "assessment": "支持更密集、COW 暴露比例更高的网络中技术跟进更强。公司是否使用或获取特定技术仍是由年报提及推断。正文 t 值与按表内数字计算值不一致。",
+      "visuals": [
+        "table-8"
+      ]
     },
     {
       "id": "table3-connection",
       "loc": "原刊第 173–175 页，表 3 B–D 面板及第 3.2 节",
       "kind": "稳健性",
-      "statement": "改用三种接入口径后，产品总相似度的密度系数仍为正，ROA 的密度系数仍为负。"
+      "statement": "改用三种接入口径后，产品总相似度的密度系数仍为正，ROA 的密度系数仍为负。",
+      "assessment": "更换非零密度的接入条件后，若干基准关系仍成立。它检验网络口径的敏感性，未提供新的外生变化。",
+      "visuals": [
+        "table-3-ab",
+        "table-3-cd"
+      ]
     },
     {
       "id": "table4",
       "loc": "原刊第 176–177 页，第 3.3 节，表 4 第（1）、（2）列",
       "kind": "适用边界",
       "statement": "控制直接竞争者密度后，较远同业的密度系数在产品总相似度列为 −0.023、在 ROA 列为 0.013，均在 1% 水平显著。",
-      "limit": "距离远近来自文本相似度，较远同业可能更互补，不等于所有较远同业都具有互补产品。"
+      "limit": "距离远近来自文本相似度，较远同业可能更互补，不等于所有较远同业都具有互补产品。",
+      "assessment": "说明结果随产品关系而变，构成适用边界。产品距离与互补性仍是间接对应。",
+      "visuals": [
+        "table-4"
+      ]
     },
     {
       "id": "conclusion",
       "loc": "原刊第 189–190 页，第 6 节；第 165–166 页，第 1.1 节",
       "kind": "综合结论",
       "statement": "竞争网络中的技术传播可能让单个企业接触同行技术，同时削弱市场内的产品差异化。",
-      "limit": "论文没有直接估计消费者的价格、质量或福利后果。"
+      "limit": "论文没有直接估计消费者的价格、质量或福利后果。",
+      "assessment": "基础事实、识别证据与机制证据可以共同支持解释，但结论用语保留代理测量和因果假设带来的限制。"
     }
   ],
   "overview": [
-    {"section": "question", "transition": "要解释共享董事为何可能影响产品市场，先明确技术传播的理论路径。"},
-    {"section": "hypotheses", "transition": "理论说的是多家竞争者形成的网络，实证需要能度量焦点企业周围的连接。"},
-    {"section": "measurement", "transition": "先检查上一期密度与当期的产品及企业后果有没有相符的关系。"},
-    {"section": "baseline", "transition": "企业可能自行选择网络暴露，再用 ISS 规则推动的密度变化重估。"},
-    {"section": "iss", "transition": "密度变化的证据仍无法说明传播渠道，改用影响泄露激励的法律变化。"},
-    {"section": "cow", "transition": "再从企业整体结果转向年报中同一项技术的前后出现。"},
-    {"section": "diffusion", "transition": "结合网络口径和产品互补性的检验，归纳结论的适用范围。"},
-    {"section": "conclusion"}
+    {
+      "section": "question",
+      "transition": "要解释共享董事为何可能影响产品市场，先明确技术传播的理论路径。",
+      "band": "opening",
+      "map_label": "研究背景与问题"
+    },
+    {
+      "section": "hypotheses",
+      "transition": "理论说的是多家竞争者形成的网络，实证需要能度量焦点企业周围的连接。",
+      "band": "opening",
+      "map_label": "理论预测"
+    },
+    {
+      "section": "measurement",
+      "transition": "先检查上一期密度与当期的产品及企业后果有没有相符的关系。",
+      "band": "opening",
+      "map_label": "数据与测量"
+    },
+    {
+      "section": "baseline",
+      "transition": "企业可能自行选择网络暴露，再用 ISS 规则推动的密度变化重估。",
+      "band": "evidence",
+      "map_label": "基准回归"
+    },
+    {
+      "section": "iss",
+      "transition": "密度变化的证据仍无法说明传播渠道，改用影响泄露激励的法律变化。",
+      "band": "evidence",
+      "map_label": "ISS 与内生性"
+    },
+    {
+      "section": "cow",
+      "transition": "再从企业整体结果转向年报中同一项技术的前后出现。",
+      "band": "evidence",
+      "map_label": "COW 与泄露激励"
+    },
+    {
+      "section": "diffusion",
+      "transition": "检查网络口径和较远同业以后，再判断解释的适用范围。",
+      "band": "evidence",
+      "map_label": "技术扩散"
+    },
+    {
+      "section": "limits",
+      "band": "closing",
+      "map_label": "稳健性与适用边界",
+      "transition": "确定适用边界后，回到竞争者网络的核心问题。"
+    },
+    {
+      "section": "conclusion",
+      "band": "closing",
+      "map_label": "结论"
+    }
   ],
   "details": [
-    {"title": "研究问题与企业后果", "sections": ["question", "hypotheses", "measurement", "baseline", "iss"]},
-    {"title": "泄露机制、稳健性与边界", "sections": ["cow", "diffusion", "limits", "conclusion"]}
+    {
+      "title": "研究问题与企业后果",
+      "sections": [
+        "question",
+        "hypotheses",
+        "measurement",
+        "baseline",
+        "iss"
+      ]
+    },
+    {
+      "title": "泄露机制、稳健性与边界",
+      "sections": [
+        "cow",
+        "diffusion",
+        "limits",
+        "conclusion"
+      ]
+    }
+  ],
+  "profile": "corporate-finance",
+  "visuals": [
+    {
+      "id": "figure-1",
+      "label": "图 1",
+      "caption": "原刊第 160 页。共享董事比例随 TNIC 产品相似度变化，A 面板覆盖整体分布，B 面板放大高相似度区间。",
+      "file": "figures/leaky/figure-1.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 160 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-3-ab",
+      "label": "表 3 A–B 面板",
+      "caption": "原刊第 173 页。A 面板是基准回归，B 面板是在焦点企业未接入较广董事网络时将密度置零。完整表注见续表。",
+      "file": "figures/leaky/table-3-ab.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 173 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-3-cd",
+      "label": "表 3 C–D 面板及表注",
+      "caption": "原刊第 174 页。C、D 面板调整网络接入口径，下方保留整张表 3 的表注。",
+      "file": "figures/leaky/table-3-cd.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 174 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-4",
+      "label": "表 4",
+      "caption": "原刊第 177 页。在同一回归中对比直接竞争者与较远同业的董事网络密度。",
+      "file": "figures/leaky/table-4.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 177 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-5",
+      "label": "表 5",
+      "caption": "原刊第 179 页。A 面板为 ISS 冲击的第一阶段，B 面板为第二阶段企业结果。",
+      "file": "figures/leaky/table-5.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 179 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "figure-3",
+      "label": "图 3",
+      "caption": "原刊第 180 页。ISS 规则前后网络密度的事件时间估计，浅色曲线表示置信区间。",
+      "file": "figures/leaky/figure-3.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 180 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-7",
+      "label": "表 7",
+      "caption": "原刊第 184 页。比较高、低 COW 暴露下网络密度与企业结果的斜率差。",
+      "file": "figures/leaky/table-7.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 184 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "figure-4",
+      "label": "图 4",
+      "caption": "原刊第 186 页。围绕 COW 生效的事件研究，检查密度与各企业结果的关系何时变化。",
+      "file": "figures/leaky/figure-4.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 186 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    },
+    {
+      "id": "table-8",
+      "label": "表 8",
+      "caption": "原刊第 188 页。第（4）列为技术提及、网络密度及同行 COW 暴露比例的三重交互模型。",
+      "file": "figures/leaky/table-8.png",
+      "credit": "Felipe Cabezon 与 Gerard Hoberg，《The Review of Financial Studies》，原刊第 188 页。原文 https://doi.org/10.1093/rfs/hhaf048，CC BY 4.0：https://creativecommons.org/licenses/by/4.0/，原图裁切。"
+    }
+  ],
+  "reading_checks": [
+    {
+      "step": 1,
+      "question": "作者为什么以直接竞争者的网络为对象，研究问题怎样落实为实证比较？",
+      "answer": "产品越相似的企业对越常共享董事，引出专有技术可能跨企业传播的矛盾。作者比较直接竞争者彼此连接程度不同时，焦点企业下一期产品差异化和业绩的差异。",
+      "evidence": [
+        "overlap",
+        "density",
+        "table3"
+      ]
+    },
+    {
+      "step": 2,
+      "question": "理论命题怎样变成方向明确的预测？边界是什么？",
+      "answer": "作者的模型给出企业加入可获同行技术、行业总体却可能损失差异化的协调问题。由此可归纳，替代性产品的竞争者中，较密集网络对应更强技术跟进、更高产品相似度和更低利润；较远同业可能互补。",
+      "evidence": [
+        "theory",
+        "table4"
+      ]
+    },
+    {
+      "step": 3,
+      "question": "焦点企业自己没有连线，为什么基准密度仍然可以是 2/3？",
+      "answer": "分母是焦点企业三个直接竞争对手之间的三个可能企业对，分子是其中两对共享董事。焦点企业未接入是另一个条件，只有特定的稳健性口径才会将密度置零。",
+      "evidence": [
+        "density",
+        "table3-connection"
+      ]
+    },
+    {
+      "step": 4,
+      "question": "ISS 设计识别的是谁的密度变化，什么假设最重要？",
+      "answer": "第一阶段比较规则前后、TNIC-4 同行受影响不同的焦点企业周围网络密度变化。第二阶段使用由冲击预测的密度。除了第一阶段相关性，因果解释依赖规则无其他渠道影响焦点企业结果等假设。",
+      "evidence": [
+        "table5"
+      ]
+    },
+    {
+      "step": 5,
+      "question": "表 3 第（1）列的 0.012 在什么单位下支持哪句话？",
+      "answer": "控制固定效应等变量后，上期密度每高一个标准差，本期产品总相似度高 0.012 个标准差，达 1% 显著水平。它支持基准关联，不能读成 1.2 个百分点，也不能推出基准专利数量有显著变化。",
+      "evidence": [
+        "table3"
+      ]
+    },
+    {
+      "step": 6,
+      "question": "COW 与技术扩散分别改变了什么比较，表 7 和表 8 的 COW 变量一样吗？",
+      "answer": "表 7 比较法律暴露高低两组的网络密度斜率。表 8 检验同行技术占比、网络密度和受冲击同行连续比例的三重交互。年报提及是技术使用代理，因此仍无法直接观察技术采用或董事的信息传递。",
+      "evidence": [
+        "table7",
+        "table8"
+      ]
+    },
+    {
+      "step": 7,
+      "question": "怎样把四项证据压进一句话，还能找回限定？",
+      "answer": "表 3 给出相关关系，ISS 证据缓解密度内生性的担忧，表 7 和表 8 的结果与泄露渠道相符。图中保留这个语气，笔记注明准实验假设、技术提及代理及原表与正文统计数值差异。",
+      "evidence": [
+        "table3",
+        "table5",
+        "table7",
+        "table8"
+      ]
+    }
   ]
 }

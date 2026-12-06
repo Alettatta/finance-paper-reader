@@ -2,9 +2,14 @@
   "metadata": {
     "title": "Betting Against Beta",
     "subtitle": "融资约束、证券市场线与 BAB 因子",
-    "authors": ["Andrea Frazzini", "Lasse Heje Pedersen"],
+    "authors": [
+      "Andrea Frazzini",
+      "Lasse Heje Pedersen"
+    ],
     "year": "2014",
-    "tags": ["JFE"],
+    "tags": [
+      "JFE"
+    ],
     "url": "https://doi.org/10.1016/j.jfineco.2013.10.005"
   },
   "sections": [
@@ -12,31 +17,48 @@
       "id": "question",
       "title": "研究背景与研究问题",
       "claim": "标准 CAPM 预测市场 Beta 越高，预期超额收益越高。论文追问为什么实际观察到的证券市场线更平坦，以及融资约束能否解释这一差距。",
-      "evidence": ["q1"],
-      "notes": ["投资者若能自由借贷，可以通过加杠杆获得更多市场风险敞口。若借贷受限，他也可以把资金配置到市场 Beta 较高的资产。两种选择在无约束和有约束环境下的相对吸引力不同。"]
+      "evidence": [
+        "q1"
+      ],
+      "notes": [
+        "投资者若能自由借贷，可以通过加杠杆获得更多市场风险敞口。若借贷受限，他也可以把资金配置到市场 Beta 较高的资产。两种选择在无约束和有约束环境下的相对吸引力不同。"
+      ]
     },
     {
       "id": "predictions",
       "title": "理论机制与可检验预测",
       "claim": "在作者的模型中，融资受限者偏好高 Beta 资产，推高其价格并压低其预期风险调整收益。模型还给出了融资条件变化与持仓结构的预测。",
-      "evidence": ["theory"],
-      "notes": ["作者的五项预测可分成三组：截面上，高 Beta 的 Alpha 较低，自融资且形成时 Beta 为零的 BAB 组合有正预期收益；时间序列上，约束收紧时 BAB 当期回报下降，融资流动性风险升高时 Beta 向 1 收缩；投资者层面，更受约束者持有较高 Beta 的资产。"]
+      "evidence": [
+        "theory"
+      ],
+      "notes": [
+        "作者的五项预测可分成三组：截面上，高 Beta 的 Alpha 较低，自融资且形成时 Beta 为零的 BAB 组合有正预期收益；时间序列上，约束收紧时 BAB 当期回报下降，融资流动性风险升高时 Beta 向 1 收缩；投资者层面，更受约束者持有较高 Beta 的资产。"
+      ]
     },
     {
       "id": "design",
       "title": "数据与投资组合构造",
       "claim": "先用组合形成前的收益估计 Beta，再比较排序组合及按 Beta 缩放的多空因子。两种组合回答不同的问题。",
-      "evidence": ["estimate", "portfolio"],
-      "notes": ["美国股票主样本采用 CRSP 普通股，1926 年 1 月至 2012 年 3 月。国际股票与其他资产按可得数据另设样本窗，不能套用美国股票的起止日期。"],
+      "evidence": [
+        "estimate",
+        "portfolio"
+      ],
+      "notes": [
+        "美国股票主样本采用 CRSP 普通股，1926 年 1 月至 2012 年 3 月。国际股票与其他资产按可得数据另设样本窗，不能套用美国股票的起止日期。"
+      ],
       "subsections": [
         {
           "title": "方法｜用形成前信息估计 Beta",
-          "notes": ["历史 Beta 由市场相关系数乘以个体与市场波动率之比得到。在日频数据可用时，波动率采用一年滚动窗口，相关系数采用五年滚动窗口。作者随后将历史估计向 1 收缩。"]
+          "notes": [
+            "历史 Beta 由市场相关系数乘以个体与市场波动率之比得到。在日频数据可用时，波动率采用一年滚动窗口，相关系数采用五年滚动窗口。作者随后将历史估计向 1 收缩。"
+          ]
         },
         {
           "title": "方法｜区分十组排序与 BAB",
-          "notes": ["美国十组排序按上月末 Beta 和 NYSE 断点分组，组内等权。BAB 另构造低、高 Beta 两腿，按排名加权，越靠近两端的证券权重越高。两腿分别除以各自形成时的 Beta，再做多低 Beta 腿、做空高 Beta 腿。",
-          "**假设例子。** 两腿原始 Beta 分别为 0.5 和 2。把低 Beta 腿放大到 2 倍，把高 Beta 腿缩到 0.5 倍，两腿的预计市场敞口都为 1。多减空之后，形成时预计市场敞口为零，两腿名义金额可以不同。"]
+          "notes": [
+            "美国十组排序按上月末 Beta 和 NYSE 断点分组，组内等权。BAB 另构造低、高 Beta 两腿，按排名加权，越靠近两端的证券权重越高。两腿分别除以各自形成时的 Beta，再做多低 Beta 腿、做空高 Beta 腿。",
+            "**假设例子。** 两腿原始 Beta 分别为 0.5 和 2。把低 Beta 腿放大到 2 倍，把高 Beta 腿缩到 0.5 倍，两腿的预计市场敞口都为 1。多减空之后，形成时预计市场敞口为零，两腿名义金额可以不同。"
+          ]
         }
       ]
     },
@@ -44,67 +66,416 @@
       "id": "us-results",
       "title": "美国股票结果与经济量级",
       "claim": "极端 Beta 十分组的月均超额收益相近，风险调整表现却不同。BAB 的正 Alpha 在更换因子基准后仍可观察到。",
-      "evidence": ["deciles", "us-bab", "us-risk"],
-      "notes": ["平均超额收益是相对于无风险利率的实际样本收益均值；Alpha 是在选定因子模型下的月度回归截距；夏普比率按总波动衡量风险调整表现。三个量不可互换。表 3 的五因子设定在四因子基础上加交易流动性因子，样本受限于 1968–2011 年。"]
+      "evidence": [
+        "deciles",
+        "us-bab",
+        "us-risk"
+      ],
+      "notes": [
+        "平均超额收益是相对于无风险利率的实际样本收益均值；Alpha 是在选定因子模型下的月度回归截距；夏普比率按总波动衡量风险调整表现。三个量不可互换。表 3 的五因子设定在四因子基础上加交易流动性因子，样本受限于 1968–2011 年。"
+      ]
     },
     {
       "id": "breadth",
       "title": "跨市场证据与稳健性",
       "claim": "国际股票汇总结果保留正 Alpha，其他资产类别和替代构造用于检验结果的适用范围。",
-      "evidence": ["international", "robustness"],
-      "notes": ["国际股票 BAB 在各国分别按 Beta 中位数分腿，汇报用美元收益，未做外汇对冲。各国与各资产的风险基准、证券数量和样本期并不完全相同。跨市场重复出现类似关系提高其可迁移性，但本身无法隔离同一个经济机制。"]
+      "evidence": [
+        "international",
+        "robustness"
+      ],
+      "notes": [
+        "国际股票 BAB 在各国分别按 Beta 中位数分腿，汇报用美元收益，未做外汇对冲。各国与各资产的风险基准、证券数量和样本期并不完全相同。跨市场重复出现类似关系提高其可迁移性，但本身无法隔离同一个经济机制。"
+      ]
     },
     {
       "id": "funding",
       "title": "机制检验｜融资状态与风险暴露",
       "claim": "BAB 收益和风险暴露随融资状态代理指标变化。同期 TED 利差上升的结果符合理论方向，滞后利差水平出现了作者明确讨论的反向结果。",
-      "evidence": ["ted", "compression"],
-      "notes": ["表 9 的左侧变量是 BAB 收益，右侧分别有上月末 TED 利差水平和本月利差变化。两者在表中表现为负相关。如果将利差水平解释成约束紧度，滞后水平预期系数应为正，实证方向与该解读不符。",
-      "表 10 问的是另一个问题：融资风险较高时，个体 Beta 是否更加集中，BAB 的事后条件市场 Beta 是否上升。能在组合形成时算出零 Beta，并不保证实现的 Beta 在不同状态下一直为零。"]
+      "evidence": [
+        "ted",
+        "compression"
+      ],
+      "notes": [
+        "表 9 的左侧变量是 BAB 收益，右侧分别有上月末 TED 利差水平和本月利差变化。两者在表中表现为负相关。如果将利差水平解释成约束紧度，滞后水平预期系数应为正，实证方向与该解读不符。",
+        "表 10 问的是另一个问题：融资风险较高时，个体 Beta 是否更加集中，BAB 的事后条件市场 Beta 是否上升。能在组合形成时算出零 Beta，并不保证实现的 Beta 在不同状态下一直为零。"
+      ]
     },
     {
       "id": "holdings",
       "title": "机制检验｜不同投资者持有什么",
       "claim": "作者按投资者类型检验持仓预测。共同基金与个人投资者的样本持仓 Beta 较高，部分有杠杆能力的比较组倾向持有较低 Beta 资产。",
-      "evidence": ["owners"],
-      "notes": ["表 11 将持仓形成时 Beta 与从持仓模拟组合回报估计出的实现 Beta 分开。表中检验的原假设是各估计值等于 1，各组样本期不相同。"]
+      "evidence": [
+        "owners"
+      ],
+      "notes": [
+        "表 11 将持仓形成时 Beta 与从持仓模拟组合回报估计出的实现 Beta 分开。表中检验的原假设是各估计值等于 1，各组样本期不相同。"
+      ]
     },
     {
       "id": "conclusion",
       "title": "结论与证据边界",
       "claim": "结果表明样本中的高 Beta 资产风险调整表现偏弱。融资约束模型能解释多个观察到的模式，但融资代理和投资者分组给出的是机制相容证据。",
-      "evidence": ["conclusion-evidence"],
-      "notes": ["精读时可以把论文的证据分成三个层级：描述资产回报的截面事实，衡量 BAB 相对于既有因子模型的表现，再用融资指标与持仓差异检验机制预测。若要给出某个历史区间之外的投资表现或识别融资冲击的因果效应，还需另外的证据。"]
+      "evidence": [
+        "conclusion-evidence"
+      ],
+      "notes": [
+        "精读时可以把论文的证据分成三个层级：描述资产回报的截面事实，衡量 BAB 相对于既有因子模型的表现，再用融资指标与持仓差异检验机制预测。若要给出某个历史区间之外的投资表现或识别融资冲击的因果效应，还需另外的证据。"
+      ]
     }
   ],
   "evidence": [
-    {"id":"q1","loc":"原刊第 1–3 页，§1；图 1","kind":"研究问题","statement":"论文用相对平坦的证券市场线引出高、低 Beta 资产风险调整收益的差异，进而解释受融资约束的投资者为何可能偏向高 Beta 资产。"},
-    {"id":"theory","loc":"原刊第 4–6 页，§2；命题 1–5","kind":"理论预测","statement":"模型给出高 Beta 对应较低 Alpha、BAB 正预期收益、融资收紧时 BAB 收益下降、融资风险上升时 Beta 收缩，以及更受约束者持仓 Beta 较高的预测。","limit":"这些是模型命题，各实证检验依赖不同可观测指标。"},
-    {"id":"estimate","loc":"原刊第 8–9 页，§3.1；式 (14)–(15)","kind":"变量构造","statement":"形成时 Beta 用形成前的回报信息估计，由市场相关系数和相对波动率构造，再向 1 收缩。"},
-    {"id":"portfolio","loc":"原刊第 9 页，§3.2；式 (16)–(17)；原刊第 13 页，表 3 表注","kind":"组合构造","statement":"BAB 以 Beta 排名构造低、高两腿，每月再平衡。以各腿形成时 Beta 的倒数缩放其超额收益，低腿减高腿，构造自融资的因子。","limit":"形成时的零市场 Beta 基于当时的估计量。"},
-    {"id":"deciles","loc":"原刊第 13 页，表 3，P1 与 P10 列","kind":"截面事实","statement":"低 Beta 的 P1 与高 Beta 的 P10 的月均超额收益分别为 0.91% 和 0.97%，CAPM Alpha 分别为 0.52% 和 −0.10% 每月。","limit":"P10 的 CAPM Alpha 的 t 统计量为 −0.48；不能把负点估计读成显著为负。"},
-    {"id":"us-bab","loc":"原刊第 13 页，表 3，BAB 列","kind":"主要实证结果","statement":"美国股票 BAB 月均超额收益为 0.70%（t=7.12）；三因子月度 Alpha 为 0.73%（t=7.39），加入动量后的四因子月度 Alpha 为 0.55%（t=5.59）。","limit":"基准调整给出模型条件下的截距，不能直接识别融资约束的因果效应。"},
-    {"id":"us-risk","loc":"原刊第 13 页，表 3，BAB 列与表注","kind":"风险指标","statement":"BAB 列的年化夏普比率为 0.78，形成时 Beta 为 0.00，实现 Beta 为 −0.06。收益和 Alpha 用月度百分数表示，夏普比率按年化口径报告。"},
-    {"id":"international","loc":"原刊第 13 页，表 4，BAB 列","kind":"外部适用范围","statement":"国际股票汇总的 BAB 四因子 Alpha 为 0.30% 每月（t=2.20），收益以美元计且不做外汇对冲。"},
-    {"id":"robustness","loc":"原刊第 10–11 页，§4.1；附录表 B2–B7；原刊第 12–16 页，图 2、表 6–8","kind":"稳健性与适用范围","statement":"作者比较了不同 Beta 估计窗、市场基准及股票子样本，并在国债、信用及期货等资产中构造 BAB。"},
-    {"id":"ted","loc":"原刊第 16 页，§5；第 17 页，表 9，第 (1) 列；式 (11)–(12)","kind":"机制相容证据","statement":"美国股票回归中，当期 TED 利差变化的系数为 −0.019（t=−2.58），滞后水平的系数为 −0.025（t=−5.24）。前者符合融资收紧时 BAB 收益下降的预测。","limit":"TED 利差是融资条件的代理。若利差水平度量约束紧度，滞后水平系数的方向与该预测不符。"},
-    {"id":"compression","loc":"原刊第 18 页，表 10，面板 A、D；第 19 页，§6","kind":"机制相容证据","statement":"在高 TED 利差波动组，美国股票 Beta 横截面标准差为 0.29，低波动组为 0.34。美国 BAB 的条件市场暴露在高波动组较高。","limit":"按观测到的代理指标划组，无法排除融资环境以外的共变因素。"},
-    {"id":"owners","loc":"原刊第 19 页，表 11，面板 A、B；§7","kind":"机制相容证据","statement":"按持仓价值加权，共同基金的事前持仓 Beta 为 1.08，个人投资者为 1.25，Berkshire Hathaway 为 0.91。","limit":"是否真正达到融资约束边界难以直接观察，投资者类型是间接分类。"},
-    {"id":"conclusion-evidence","loc":"原刊第 20–21 页，§8；表 3、9–11","kind":"综合判断","statement":"组合排序、融资状态和投资者持仓提供不同层次的证据。收益结果与杠杆约束模型有多处相符，部分融资代理检验保留解释上的歧义。"}
+    {
+      "id": "q1",
+      "loc": "原刊第 1–3 页，§1；第 11 页，图 1",
+      "kind": "研究问题",
+      "statement": "论文用相对平坦的证券市场线引出高、低 Beta 资产风险调整收益的差异，进而解释受融资约束的投资者为何可能偏向高 Beta 资产。",
+      "assessment": "这是作者提出的问题。横截面形状本身无法决定融资约束是否造成这一现象。",
+      "visuals": [
+        "figure-1"
+      ]
+    },
+    {
+      "id": "theory",
+      "loc": "原刊第 4–6 页，§2；命题 1–5",
+      "kind": "理论预测",
+      "statement": "模型给出高 Beta 对应较低 Alpha、BAB 正预期收益、融资收紧时 BAB 收益下降、融资风险上升时 Beta 收缩，以及更受约束者持仓 Beta 较高的预测。",
+      "limit": "这些是模型命题，各实证检验依赖不同可观测指标。",
+      "assessment": "区分当期融资冲击导致的收益变化与约束水平对应的预期收益。"
+    },
+    {
+      "id": "estimate",
+      "loc": "原刊第 8–9 页，§3.1；式 (14)–(15)",
+      "kind": "变量构造",
+      "statement": "形成时 Beta 用形成前的回报信息估计，由市场相关系数和相对波动率构造，再向 1 收缩。",
+      "assessment": "排序前的信息决定当月配置，不能用当月实现回报回填 Beta。"
+    },
+    {
+      "id": "portfolio",
+      "loc": "原刊第 9 页，§3.2；式 (16)–(17)；原刊第 13 页，表 3 表注",
+      "kind": "组合构造",
+      "statement": "BAB 以 Beta 排名构造低、高两腿，每月再平衡。以各腿形成时 Beta 的倒数缩放其超额收益，低腿减高腿，构造自融资的因子。",
+      "limit": "形成时的零市场 Beta 基于当时的估计量。",
+      "assessment": "两腿形成时的预期市场敞口可比；实现敞口仍需另外检验。",
+      "visuals": [
+        "table-3"
+      ]
+    },
+    {
+      "id": "deciles",
+      "loc": "原刊第 13 页，表 3，P1 与 P10 列",
+      "kind": "截面事实",
+      "statement": "低 Beta 的 P1 与高 Beta 的 P10 的月均超额收益分别为 0.91% 和 0.97%，CAPM Alpha 分别为 0.52% 和 −0.10% 每月。",
+      "limit": "P10 的 CAPM Alpha 的 t 统计量为 −0.48；不能把负点估计读成显著为负。",
+      "assessment": "支持样本内低与高 Beta 组表现不同；P10 点估计的符号不能作为显著性判断。",
+      "visuals": [
+        "table-3"
+      ]
+    },
+    {
+      "id": "us-bab",
+      "loc": "原刊第 13 页，表 3，BAB 列",
+      "kind": "主要实证结果",
+      "statement": "美国股票 BAB 月均超额收益为 0.70%（t=7.12）；三因子月度 Alpha 为 0.73%（t=7.39），加入动量后的四因子月度 Alpha 为 0.55%（t=5.59）。",
+      "limit": "基准调整给出模型条件下的截距，不能直接识别融资约束的因果效应。",
+      "assessment": "不同基准下 BAB 的正 Alpha 提供稳健的样本内定价事实，不能直接归因于融资约束。",
+      "visuals": [
+        "table-3"
+      ]
+    },
+    {
+      "id": "us-risk",
+      "loc": "原刊第 13 页，表 3，BAB 列与表注",
+      "kind": "风险指标",
+      "statement": "BAB 列的年化夏普比率为 0.78，形成时 Beta 为 0.00，实现 Beta 为 −0.06。收益和 Alpha 用月度百分数表示，夏普比率按年化口径报告。",
+      "assessment": "形成时的市场中性与事后风险暴露需要分别判读。",
+      "visuals": [
+        "table-3"
+      ]
+    },
+    {
+      "id": "international",
+      "loc": "原刊第 13 页，表 4，BAB 列",
+      "kind": "外部适用范围",
+      "statement": "国际股票汇总的 BAB 四因子 Alpha 为 0.30% 每月（t=2.20），收益以美元计且不做外汇对冲。",
+      "assessment": "不同市场有类似的定价事实；共同成因仍待识别。",
+      "visuals": [
+        "table-4"
+      ]
+    },
+    {
+      "id": "robustness",
+      "loc": "原刊第 10–16 页，§4.1–4.5；第 12 页，图 2；第 14–16 页，表 6–8",
+      "kind": "稳健性与适用范围",
+      "statement": "作者比较了不同 Beta 估计窗、市场基准及股票子样本，并在国债、信用及期货等资产中构造 BAB。",
+      "assessment": "跨资产扩展支持适用性；四类资产中单独组合的收益检验并不都显著。",
+      "visuals": [
+        "figure-2",
+        "table-6",
+        "table-7",
+        "table-8"
+      ]
+    },
+    {
+      "id": "ted",
+      "loc": "原刊第 16 页，§5；第 17 页，表 9，第 (1) 列；式 (11)–(12)",
+      "kind": "机制相容证据",
+      "statement": "美国股票回归中，当期 TED 利差变化的系数为 −0.019（t=−2.58），滞后水平的系数为 −0.025（t=−5.24）。前者符合融资收紧时 BAB 收益下降的预测。",
+      "limit": "TED 利差是融资条件的代理。若利差水平度量约束紧度，滞后水平系数的方向与该预测不符。",
+      "assessment": "须保留反向证据：当期 TED 上升符合预期，若代理为约束紧度，滞后水平的负估计与预期冲突。",
+      "visuals": [
+        "table-9"
+      ]
+    },
+    {
+      "id": "compression",
+      "loc": "原刊第 18 页，表 10，面板 A、D；第 19 页，§6",
+      "kind": "机制相容证据",
+      "statement": "在高 TED 利差波动组，美国股票 Beta 横截面标准差为 0.29，低波动组为 0.34。美国 BAB 的条件市场暴露在高波动组较高。",
+      "limit": "按观测到的代理指标划组，无法排除融资环境以外的共变因素。",
+      "assessment": "融资波动代理分组支持条件相关性；可能还有其他同时变化的风险条件。",
+      "visuals": [
+        "table-10"
+      ]
+    },
+    {
+      "id": "owners",
+      "loc": "原刊第 19 页，表 11，面板 A、B；§7",
+      "kind": "机制相容证据",
+      "statement": "按持仓价值加权，共同基金的事前持仓 Beta 为 1.08，个人投资者为 1.25，Berkshire Hathaway 为 0.91。",
+      "limit": "是否真正达到融资约束边界难以直接观察，投资者类型是间接分类。",
+      "assessment": "投资者组间的持仓差异与模型相容；分组无法观察到个体约束是否真正绑定。",
+      "visuals": [
+        "table-11"
+      ]
+    },
+    {
+      "id": "conclusion-evidence",
+      "loc": "原刊第 20–21 页，§8；表 3、9–11",
+      "kind": "综合判断",
+      "statement": "组合排序、融资状态和投资者持仓提供不同层次的证据。收益结果与杠杆约束模型有多处相符，部分融资代理检验保留解释上的歧义。",
+      "assessment": "结论应限于历史样本的回报证据和机制相容性。",
+      "visuals": [
+        "table-3",
+        "table-9",
+        "table-10",
+        "table-11"
+      ]
+    }
   ],
   "overview": [
-    {"section":"question","transition":"把证券市场线偏平的现象改写成可检验预测。"},
-    {"section":"predictions","transition":"将模型预测映射到形成前的 Beta 与下一期组合收益。"},
-    {"section":"design","transition":"先在美国长样本中看排序事实和基准调整后的收益。"},
-    {"section":"us-results","transition":"检查美国股票结果能否延伸到其他市场和资产。"},
-    {"section":"breadth","transition":"跨市场重现以后，再问融资约束渠道是否得到独立支持。"},
-    {"section":"funding","transition":"用不同投资者的持仓结构补充融资条件的时间序列证据。"},
-    {"section":"holdings","transition":"综合收益结果与机制相容证据，保留两者的推断边界。"},
-    {"section":"conclusion"}
+    {
+      "section": "question",
+      "transition": "把证券市场线偏平的现象改写成可检验预测。",
+      "band": "opening",
+      "map_label": "Beta 定价之谜"
+    },
+    {
+      "section": "predictions",
+      "transition": "将模型预测映射到形成前的 Beta 与下一期组合收益。",
+      "band": "opening",
+      "map_label": "理论预测"
+    },
+    {
+      "section": "design",
+      "transition": "先在美国长样本中看排序事实和基准调整后的收益。",
+      "band": "opening",
+      "map_label": "投资组合构造"
+    },
+    {
+      "section": "us-results",
+      "transition": "检查美国股票结果能否延伸到其他市场和资产。",
+      "band": "evidence",
+      "map_label": "美国股票结果"
+    },
+    {
+      "section": "breadth",
+      "transition": "跨市场重现以后，再问融资约束渠道是否得到独立支持。",
+      "band": "evidence",
+      "map_label": "跨市场证据"
+    },
+    {
+      "section": "funding",
+      "transition": "用不同投资者的持仓结构补充融资条件的时间序列证据。",
+      "band": "evidence",
+      "map_label": "融资状态检验"
+    },
+    {
+      "section": "holdings",
+      "transition": "综合收益结果与机制相容证据，保留两者的推断边界。",
+      "band": "evidence",
+      "map_label": "投资者持仓检验"
+    },
+    {
+      "section": "conclusion",
+      "band": "closing",
+      "map_label": "结论与边界"
+    }
   ],
   "details": [
-    {"title":"为何出现 Beta 定价差异","sections":["question","predictions"]},
-    {"title":"如何构造组合与理解收益","sections":["design","us-results","breadth"]},
-    {"title":"融资约束能解释到什么程度","sections":["funding","holdings","conclusion"]}
+    {
+      "title": "为何出现 Beta 定价差异",
+      "sections": [
+        "question",
+        "predictions"
+      ]
+    },
+    {
+      "title": "如何构造组合与理解收益",
+      "sections": [
+        "design",
+        "us-results",
+        "breadth"
+      ]
+    },
+    {
+      "title": "融资约束能解释到什么程度",
+      "sections": [
+        "funding",
+        "holdings",
+        "conclusion"
+      ]
+    }
+  ],
+  "profile": "asset-pricing",
+  "visuals": [
+    {
+      "id": "figure-1",
+      "label": "图 1",
+      "caption": "图 1 的美国股票口径。按原刊第 13 页表 3 的四因子 Alpha 数据重绘，原图还包含其他市场和资产。",
+      "file": "figures/bab/figure-1.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "figure-2",
+      "label": "图 2",
+      "caption": "按原刊图 2 和表 3、6、7 的三个结果重绘。原图包含更多资产和各国股票。",
+      "file": "figures/bab/figure-2.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-3",
+      "label": "表 3",
+      "caption": "美国股票的 P1、P10 与 BAB 列节选。月度收益和年化夏普采用不同单位；P10 的 CAPM Alpha 未显著为负。",
+      "file": "figures/bab/table-3.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-4",
+      "label": "表 4",
+      "caption": "国际 BAB 以美元计收益，未对冲外汇。这里只节选原刊表 4 的 BAB 列四因子结果。",
+      "file": "figures/bab/table-4.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-6",
+      "label": "表 6",
+      "caption": "比较的是按 Beta 排序的国债组合。原刊以美国国债市场超额收益作为单因子定价基准。",
+      "file": "figures/bab/table-6.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-7",
+      "label": "表 7",
+      "caption": "美国信用市场的三项 BAB 结果。不同排序方式和对冲设定各自对应不同的比较。",
+      "file": "figures/bab/table-7.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-8",
+      "label": "表 8",
+      "caption": "表 8 面板 A 的独立资产类别与面板 B 的所有资产汇总。显著的汇总结果不表示每一类都显著。",
+      "file": "figures/bab/table-8.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-9",
+      "label": "表 9",
+      "caption": "当期变化方向符合融资收紧预测。若把利差水平等同于约束紧度，滞后水平的负系数与模型方向相反。",
+      "file": "figures/bab/table-9.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-10",
+      "label": "表 10",
+      "caption": "按上一月 TED 利差波动分组。只节选面板 A 的美国股票截面离散度，面板 D 的条件市场暴露另见原表。",
+      "file": "figures/bab/table-10.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    },
+    {
+      "id": "table-11",
+      "label": "表 11",
+      "caption": "面板 A、B 的部分持仓结果。不同投资者样本期不同，投资者类型是融资约束的间接指标。",
+      "file": "figures/bab/table-11.png",
+      "credit": "Frazzini 与 Pedersen（2014），Journal of Financial Economics 111，doi:10.1016/j.jfineco.2013.10.005。公开示例为数据节选重绘。"
+    }
+  ],
+  "reading_checks": [
+    {
+      "step": 1,
+      "question": "为什么需要研究证券市场线过平？",
+      "answer": "融资受限者无法自由加杠杆，会转向高 Beta 资产获取风险敞口；论文检验这种需求是否与高 Beta 资产较低的风险调整收益及融资状态有关。",
+      "evidence": [
+        "q1",
+        "theory"
+      ]
+    },
+    {
+      "step": 2,
+      "question": "当期融资收紧与长期约束紧度的预测有什么区别？",
+      "answer": "模型预测当期融资收紧时 BAB 实现收益下降；在把水平解释为约束紧度的前提下，较紧约束对应较高预期收益。两项预测分别对应利差变化和水平。",
+      "evidence": [
+        "theory",
+        "ted"
+      ]
+    },
+    {
+      "step": 3,
+      "question": "能否从两个形成时 Beta 算出 BAB 两腿的配置？",
+      "answer": "用上月末可得 Beta 排序并按排名加权。当低腿为 0.5、高腿为 2 时，分别放大到 2 倍与缩至 0.5 倍；每月再平衡，多减空后形成时 Beta 为零。示例数值是假设。",
+      "evidence": [
+        "estimate",
+        "portfolio",
+        "us-risk"
+      ]
+    },
+    {
+      "step": 4,
+      "question": "BAB 的 Alpha 以哪个比较为基础？",
+      "answer": "使用按相同比较尺度构造的低、高 Beta 两腿，并以指定市场、价值、规模、动量等因子作风险调整。改变因子集合意味着改变比较基准。文中融资回归没有单独给出外生政策冲击。",
+      "evidence": [
+        "portfolio",
+        "us-bab",
+        "ted"
+      ]
+    },
+    {
+      "step": 5,
+      "question": "0.55% 与 0.78 能否直接比较？",
+      "answer": "不能。四因子 Alpha 是月度截距 0.55%（t=5.59）；0.78 是年化夏普比率，衡量平均超额收益相对总波动的大小。",
+      "evidence": [
+        "us-bab",
+        "us-risk"
+      ]
+    },
+    {
+      "step": 6,
+      "question": "融资证据中哪块支持，哪块限制同一个解释？",
+      "answer": "同期 TED 利差变化的负系数与融资收紧预测一致；若利差水平衡量约束紧度，滞后的负系数反向。波动分组与投资者持仓只是用不同代理补充机制。",
+      "evidence": [
+        "ted",
+        "compression",
+        "owners"
+      ]
+    },
+    {
+      "step": 7,
+      "question": "如何一句话概括证据强度？",
+      "answer": "低、高 Beta 组合的样本内风险调整表现不同，多项融资代理证据与模型相容；代理指标和持仓组别无法单独识别融资约束的因果效应。",
+      "evidence": [
+        "us-bab",
+        "ted",
+        "conclusion-evidence"
+      ]
+    }
   ]
 }
